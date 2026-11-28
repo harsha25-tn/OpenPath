@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1220">
+  <title>OpenPath | Every path should be accessible</title>
+
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">O</span>
+      <span>OpenPath</span>
+    </a>
+    <span class="pilot-label">CHENNAI PILOT</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">COMMUNITY ACCESSIBILITY MAP</p>
+        <h1>Every path should be <span>accessible.</span></h1>
+        <p class="hero-copy">
+          Explore places, discover accessibility information, and help
+          document barriers in your community.
+        </p>
+      </div>
+      <div class="hero-tag">
+        <span class="live-dot"></span>
+        Community-powered project
+      </div>
+    </section>
+
+    <section class="map-section panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE</p>
+          <h2>Chennai map</h2>
+        </div>
+        <button id="reset-map" class="secondary-button" type="button">
+          Reset map
+        </button>
+      </div>
+
+      <div class="legend">
+        <span><i class="legend-dot demo-dot"></i> Demo location</span>
+        <span><i class="legend-dot report-dot"></i> Community report</span>
+        <span><i class="legend-dot search-dot"></i> Search result</span>
+      </div>
+
+      <div id="map" aria-label="Interactive map of Chennai"></div>
+      <p class="map-note">
+        Demo markers are illustrative only. They do not represent verified
+        accessibility assessments.
+      </p>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel search-panel">
+        <p class="eyebrow">FIND A PLACE</p>
+        <h2>Search locations</h2>
+
+        <form id="search-form">
+          <label for="location-search">Location name</label>
+          <div class="search-row">
+            <input
+              id="location-search"
+              type="search"
+              placeholder="Try Marina Beach..."
+              autocomplete="off"
+              required
+            >
+            <button class="primary-button" type="submit">Search</button>
+          </div>
+        </form>
+
+        <p id="search-message" class="message" aria-live="polite"></p>
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <div class="panel details-panel">
+        <p class="eyebrow">SELECTED LOCATION</p>
+        <h2 id="place-name">Explore the map</h2>
+        <p id="place-description" class="muted">
+          Select a sample marker or search for a location.
+        </p>
+
+        <div class="detail-row">
+          <span>Information status</span>
+          <strong id="place-status">Not assessed</strong>
+        </div>
+        <div class="detail-row">
+          <span>Location type</span>
+          <strong id="place-type">Not selected</strong>
+        </div>
+        <div class="detail-row">
+          <span>Coordinates</span>
+          <strong id="place-coordinates">Not available</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LOCATION INTELLIGENCE</p>
+          <h2>Accessibility dashboard</h2>
+          <p id="dashboard-context" class="muted">
+            Select a location to view its report summary.
+          </p>
+        </div>
+        <span class="dashboard-label">LIVE SUMMARY</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">TOTAL REPORTS</span>
+          <strong id="total-reports" class="stat-number">0</strong>
+          <span class="stat-foot">For selected location</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">UNVERIFIED</span>
+          <strong id="unverified-reports" class="stat-number amber-text">0</strong>
+          <span class="stat-foot">Awaiting review</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">BARRIER REPORTS</span>
+          <strong id="barrier-reports" class="stat-number red-text">0</strong>
+          <span class="stat-foot">Reported barriers</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">LATEST ACTIVITY</span>
+          <strong id="latest-report" class="latest-value">No activity</strong>
+          <span class="stat-foot">Most recent submission</span>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel breakdown-panel">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">REPORT ANALYSIS</p>
+              <h3>Category breakdown</h3>
+            </div>
+          </div>
+          <div id="category-breakdown" class="breakdown-list">
+            <p class="empty-state">No reports to analyse yet.</p>
+          </div>
+        </article>
+
+        <article class="panel information-panel">
+          <p class="eyebrow">DATA CONFIDENCE</p>
+          <h3 id="information-title">Insufficient information</h3>
+          <p id="information-description" class="muted">
+            Select a location and contribute observations to build its
+            accessibility profile.
+          </p>
+          <div class="confidence-line">
+            <span id="information-indicator" class="confidence-dot"></span>
+            <span id="information-status">No reports available</span>
+          </div>
+          <p class="small-note">
+            Reports are community submissions, not official accessibility
+            certifications. Unverified reports must not be treated as confirmed.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-grid report-grid">
+      <div class="panel report-panel">
+        <p class="eyebrow">CONTRIBUTE</p>
+        <h2>Submit an observation</h2>
+        <p class="muted">
+          Select a location on the map before submitting an observation.
+        </p>
+
+        <form id="report-form">
+          <label for="report-category">Observation category</label>
+          <select id="report-category" required>
+            <option value="">Choose a category</option>
+            <option value="Ramp available">Ramp available</option>
+            <option value="Step-free entrance">Step-free entrance</option>
+            <option value="Lift available">Lift available</option>
+            <option value="Steps at entrance">Steps at entrance</option>
+            <option value="Lift unavailable">Lift unavailable</option>
+            <option value="Blocked footpath">Blocked footpath</option>
+            <option value="Uneven pavement">Uneven pavement</option>
+            <option value="Other observation">Other observation</option>
+          </select>
+
+          <label for="report-description">Description</label>
+          <textarea
+            id="report-description"
+            rows="4"
+            maxlength="500"
+            placeholder="Describe what you observed..."
+            required
+          ></textarea>
+
+          <button class="primary-button full-button" type="submit">
+            Submit observation
+          </button>
+        </form>
+
+        <p id="report-message" class="message" aria-live="polite"></p>
+      </div>
+
+      <div class="panel reports-panel">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">COMMUNITY DATA</p>
+            <h2>Submitted reports</h2>
+          </div>
+          <span id="report-count" class="count-label">0 reports</span>
+        </div>
+
+        <div id="reports-container">
+          <p class="empty-state">No reports submitted yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="brand footer-brand">
+        <span class="brand-mark">O</span>
+        <span>OpenPath</span>
+      </div>
+      <p>Every path should be accessible.</p>
+      <p class="small-note">
+        An early community prototype. Accessibility information requires
+        real-world review and verification.
+      </p>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
